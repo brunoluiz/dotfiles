@@ -4,7 +4,11 @@
   "small_model": "openai/gpt-5.4-mini",
   "autoupdate": false,
   "snapshot": true,
-  "formatter": true,
+  "formatter": {
+    "gofmt": {
+      "command": ["gofumpt", "-w", "$FILE"]
+    }
+  },
   "lsp": true,
   "share": "manual",
   "permission": {
@@ -35,6 +39,14 @@
       "url": "https://mcp.context7.com/mcp",
       "enabled": true
     },
+    "grafana": {
+      "type": "remote",
+      "url": "https://mcp.grafana.com/mcp",
+      "headers": {
+        "X-Grafana-URL": "https://concordalabs.grafana.net"
+      },
+      "enabled": false
+    }
   },
   "experimental": {
     "batch_tool": true,

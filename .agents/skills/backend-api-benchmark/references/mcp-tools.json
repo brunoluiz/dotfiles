@@ -1,0 +1,259 @@
+{
+  "tools": [
+    {
+      "name": "get_me",
+      "description": "Get the authenticated user's public profile.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_me",
+      "description": "Update the authenticated user's display name.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["display_name"],
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_overview",
+      "description": "Get profile plus to-do counts and recent lists.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_list",
+      "description": "Create a list owned by the authenticated user.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_list",
+      "description": "Get a list owned by the authenticated user.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["list_id"],
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_lists",
+      "description": "List the authenticated user's lists with cursor pagination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "page_token": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "string",
+            "enum": ["created_at", "updated_at"],
+            "default": "created_at"
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"],
+            "default": "desc"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_list",
+      "description": "Update a list name.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["list_id", "name"],
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_list",
+      "description": "Delete a list and its tasks.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["list_id"],
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_task",
+      "description": "Create a task in an owned list.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["list_id", "title"],
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_task",
+      "description": "Get a task in an owned list.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["task_id"],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_tasks",
+      "description": "List tasks in an owned list with cursor pagination.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["list_id"],
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "page_token": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "string",
+            "enum": ["created_at", "updated_at"],
+            "default": "created_at"
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"],
+            "default": "desc"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_task",
+      "description": "Update a task title and/or completion state.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["task_id"],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "completed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": ["title"]
+          },
+          {
+            "required": ["completed"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "delete_task",
+      "description": "Delete a task.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["task_id"],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}
