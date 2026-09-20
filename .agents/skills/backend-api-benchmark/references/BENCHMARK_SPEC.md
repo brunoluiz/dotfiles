@@ -273,6 +273,10 @@ Requirements:
 
 ## Architecture Expectations
 
+- Organize the implementation into language-idiomatic modules, packages, namespaces, libraries, or equivalent units with clear responsibilities and no avoidable dependency cycles. Do not require a particular architectural pattern, directory tree, or number of layers.
+- Keep user-profile behavior separate from to-do behavior. The to-do unit may own both lists and tasks; do not split it merely because those concepts persist in separate tables.
+- Implement the overview as a cross-domain application workflow. Keep protocol handling separate from reusable business behavior so HTTP, RPC, and MCP do not duplicate domain workflows.
+- Isolate database, cache, telemetry, configuration, and other infrastructure-specific concerns when that improves clarity or testability. Do not introduce formal ports, adapters, or abstractions without a current use case.
 - Keep transport handlers thin: they decode protocol inputs, invoke application behavior, and encode protocol outputs.
 - Keep domain behavior independent from HTTP, RPC, MCP, and database-specific types where practical in the selected ecosystem.
 - Keep the user-profile and to-do domains separate. The to-do domain may reference only a user identity value, never the user entity; user-profile code must not import list or task models.
@@ -281,6 +285,21 @@ Requirements:
 - Provide one explicit composition root that wires configuration, PostgreSQL, Redis, telemetry, and HTTP, RPC, and MCP transports. Use dependency injection or the ecosystem’s idiomatic equivalent, and document why that approach fits the stack.
 - Avoid abstractions with no current use case. Explain notable boundaries and deviations from these expectations.
 - Follow the selected language, framework, and toolchain's idiomatic patterns. Make production-oriented choices for configuration, dependency lifecycle, errors, security, observability, testing, and deployment; do not implement the project as a hobby-only example.
+
+### Suggested Responsibilities
+
+Use the selected ecosystem's conventional project layout. The implementation may map these responsibilities to directories, packages, namespaces, libraries, or other language-native units, and may combine them when the result remains cohesive:
+
+| Responsibility | Examples |
+| --- | --- |
+| Entry and composition | Startup, configuration, dependency wiring, lifecycle management. |
+| User profile | Authenticated profile behavior and identity boundary. |
+| To-do | Related list and task behavior. |
+| Overview | Cross-domain aggregate composition. |
+| Transports | HTTP, RPC, and MCP decoding and encoding. |
+| Infrastructure | PostgreSQL, Redis, telemetry, and external integrations. |
+
+Document the selected module layout and dependency direction. Do not create empty layers, generic utility modules, or one module per table solely to match this guide.
 
 ## Cross-Domain Overview Aggregate
 
@@ -400,6 +419,7 @@ Include a `DECISIONS.md` that documents the implementation in a quick-to-scan fo
 - [ ] Basic authentication and ownership authorization are enforced consistently across protocols.
 - [ ] The authenticated user can retrieve and update their public profile through every supported protocol, including HTTP `GET` and `PATCH /me`.
 - [ ] The overview aggregate works through every supported protocol, reflects committed state, isolates users, and preserves the documented user-profile and to-do dependency direction.
+- [ ] The implementation uses language-idiomatic modular boundaries: user-profile and to-do behavior are separate, the to-do unit groups related list and task behavior, and transports do not duplicate business workflows.
 - [ ] Pagination, filtering, and stable ordering work consistently across protocols.
 - [ ] Redis caching, invalidation, and fallback behavior meet the caching requirements.
 - [ ] Liveness and readiness endpoints correctly report process and dependency health.
