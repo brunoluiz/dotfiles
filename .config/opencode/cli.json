@@ -10,5 +10,14 @@
     "scrollbar": false,
     "thinking": "hide"
   },
-  "animations": true
+  "animations": true,
+  "plugins": [
+    "./herdr-opencode"
+  ],
+  "mini": {
+    "mono": false,
+    "splash": "hide",
+    "footer": "show",
+    "work_spinner": "block-soft-sweep"
+  }
 }
