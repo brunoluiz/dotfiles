@@ -22,6 +22,8 @@ $env.PATH = ($env.PATH | prepend [
     ($env.HOME | path join '.lmstudio' 'bin')
     ($env.PNPM_HOME | path join 'bin')
 ])
+$env.DOCKER_HOST = $"unix://($env.HOME)/.colima/default/docker.sock"
+$env.TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE = "/var/run/docker.sock"
 
 # terminal colours
 tinty apply base16-catppuccin-mocha

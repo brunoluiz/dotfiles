@@ -9,6 +9,8 @@ set -x BASH_SILENCE_DEPRECATION_WARNING 1
 set -x SHELL fish
 set -x fisher_path $HOME/.config/fisher
 set -x HOMEBREW_NO_AUTO_UPDATE 1
+set -x TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE '/var/run/docker.sock'
+set -x DOCKER_HOST "unix://$HOME/.colima/docker.sock"
 
 fish_add_path $GOPATH/bin
 fish_add_path /Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin
