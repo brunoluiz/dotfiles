@@ -29,16 +29,6 @@ A workspace `BENCHMARK_SPEC.md` may extend the bundled reference. When present, 
 5. Implement the bundled specification without duplicating domain behavior across HTTP, RPC, and MCP transports.
 6. Run every documented validation command and check the implementation against the bundled acceptance checklist.
 
-During implementation, run the standalone API conformance tool after the application, PostgreSQL, Redis, HTTP server, and gRPC server are available. It exercises HTTP health, authentication, profile updates, validation, CRUD, pagination, filtering, ownership isolation, overview counts, cascade deletion, observable cache invalidation, and gRPC authentication plus `GetMe`/`CreateList` calls:
-
-```sh
-DEMO_USER_A='test-user-a:test-password-a' \
-DEMO_USER_B='test-user-b:test-password-b' \
-./.agents/skills/backend-api-benchmark/apitest
-```
-
-Use `--http` and `--grpc` for non-default ports, `--wait` to change startup polling, `--json` for CI output, and `--v` to print requests. The credentials must refer to two development/test users provisioned by the implementation; do not commit them.
-
 ## Scope Discipline
 
 Keep the bundled specification stable for comparable implementations. Treat rate limiting, idempotency keys, deployment manifests, load testing, and optimistic concurrency controls as optional extensions unless the project specification explicitly requires them.

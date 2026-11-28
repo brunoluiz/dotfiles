@@ -1,7 +1,0 @@
-#!/bin/sh
-set -eu
-
-skill_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-exec go -C "$skill_dir/tools/tier1" run . \
-  --proto "$skill_dir/references/service.proto" \
-  "$@"
