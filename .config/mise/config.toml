@@ -88,6 +88,7 @@ three_finger_drag = false
 "~/.config/fish" = {}
 "~/.config/ghostty" = {}
 "~/.config/git" = {}
+"~/.config/herdr/config.toml" = {}
 "~/.config/nvim" = {}
 "~/.config/opencode" = {}
 "~/.config/pgcli/config" = {}
