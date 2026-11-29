@@ -1,64 +1,52 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-5",
-  "small_model": "openai/gpt-5.4-mini",
-  "autoupdate": false,
-  "snapshot": true,
-  "formatter": {
-    "gofmt": {
-      "command": ["gofumpt", "-w", "$FILE"]
-    }
-  },
+  "model": "openai/gpt-6.1-terra",
+  "update": "disable",
+  "snapshots": true,
   "lsp": true,
   "share": "manual",
-  "permission": {
-    "external_directory": {
-      "~/go/**": "allow",
-      "/tmp": "allow",
-    }
-  },
-  "agent": {
-    "build": {
-      "permission": {
-        "skill": {
-          "*": "deny",
-          "*golang*": "allow",
-          "*postgres*": "allow",
-          "*sql*": "allow",
-          "*react*": "allow",
-        }
-      }
-    }
-  },
-  "plugin": [
-    // "opencode-plugin-langfuse",
-  ],
-  "mcp": {
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "enabled": true
+  "permissions": [
+    {
+      "action": "external_directory",
+      "resource": "~/go/**",
+      "effect": "allow"
     },
-    "grafana": {
-      "type": "remote",
-      "url": "https://mcp.grafana.com/mcp",
-      "headers": {
-        "X-Grafana-URL": "https://concordalabs.grafana.net"
-      },
-      "enabled": false
+    {
+      "action": "external_directory",
+      "resource": "/tmp",
+      "effect": "allow"
+    }
+  ],
+  "agents": {
+    "title": {
+      "model": "openai/gpt-6-luna"
     }
   },
-  "experimental": {
-    "batch_tool": true,
-    "openTelemetry": true,
-  },
-  "watcher": {
-    "ignore": [
-      "node_modules/**",
-      "dist/**",
-      "out/**",
-      ".git/**",
-      "vendor"
-    ]
-  },
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "disabled": false
+      },
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp",
+        "disabled": true
+      },
+      "clerk": {
+        "type": "remote",
+        "url": "https://mcp.clerk.com/mcp",
+        "disabled": true
+      },
+      "grafana": {
+        "type": "remote",
+        "url": "https://mcp.grafana.com/mcp",
+        "headers": {
+          "X-Grafana-URL": "https://concordalabs.grafana.net"
+        },
+        "disabled": true
+      },
+    }
+  }
 }
