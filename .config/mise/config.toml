@@ -54,6 +54,8 @@ uv = "0.12.7"
 "aqua:nushell/nushell" = "0.115.1"
 gofumpt = "0.12.0"
 herdr = "latest"
+codegraph = "1.6.4"
+postgres = "19.0"
 
 [settings]
 experimental = true
@@ -99,4 +101,6 @@ three_finger_drag = false
 "~/.sqliterc" = {}
 "~/.ssh/config" = {}
 "~/.zshrc" = {}
+"~/Library/Application Support/k9s/config.yaml" = {}
+"~/Library/Application Support/k9s/plugins.yaml" = {}
 "~/Library/Application Support/nushell" = {}
