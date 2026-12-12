@@ -3,7 +3,10 @@
     "name": "nord"
   },
   "diffs": {
-    "wrap": "word"
+    "wrap": "word",
+    "fullscreen": true,
+    "single": false,
+    "view": "unified"
   },
   "session": {
     "sidebar": "auto",
