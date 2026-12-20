@@ -81,3 +81,5 @@ _expand_command_abbreviation() {
 }
 zle -N _expand_command_abbreviation
 bindkey -M viins ' ' _expand_command_abbreviation
+bindkey -M viins '^R' history-incremental-search-backward
+bindkey -M vicmd '^R' history-incremental-search-backward
