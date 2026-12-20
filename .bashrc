@@ -31,3 +31,4 @@ PROMPT_COMMAND="history -a; history -n${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
 touch "$HOME/.bashrc.local"
 . "$HOME/.bashrc.local"
+. "$HOME/.bash_aliases"

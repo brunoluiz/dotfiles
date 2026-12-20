@@ -7,5 +7,5 @@
 # aliases from oh-my-zsh/plugins/overrides
 . ~/.bash_aliases.overrides
 
-alias gag=git again
+alias gag='git again'
 alias q='q -d ,'
