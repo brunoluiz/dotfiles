@@ -1,10 +1,11 @@
 # zsh: Basic settings
-CASE_SENSITIVE="true"
-DISABLE_UNTRACKED_FILES_DIRTY="true"
-BASE16_SHELL_ENABLE_VARS=1
 export HISTSIZE=1000000000
 export SAVEHIST=$HISTSIZE
 setopt EXTENDED_HISTORY
+
+# Vi mode
+setopt vi
+bindkey -v
 
 # Configure PS1 through starship
 eval "$(starship init zsh)"
@@ -12,26 +13,32 @@ eval "$(starship init zsh)"
 # Enable mise (similar to asdf, allow multiple versions of binaries)
 eval "$(mise activate zsh)"
 
+# Load fnox secrets manager
+eval "$(fnox activate zsh)"
+
+# Load z
+eval "$(zoxide init zsh)"
+
 # Global variables
 export DEFAULT_USER="$(whoami)"
 export GOPATH=$HOME/go
-export PATH=$PATH:$GOPATH/bin
-export PATH=$PATH:/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin
-export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
-export PATH=$PATH:$HOME/.local/bin
-export PATH=$PATH:/opt/homebrew/bin
-export PATH="$PATH:$HOME/.lmstudio/bin"
-export PATH="$PATH:$HOME/bin"
+export PNPM_HOME="$HOME/Library/pnpm"
 export EDITOR=nvim
-export PAGER=bat
+export PAGER='bat --style=-numbers'
 export TERM=xterm-256color # this seems to break k9s colours
 export BASH_SILENCE_DEPRECATION_WARNING=1
+export HOMEBREW_NO_AUTO_UPDATE=1
+export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE="/var/run/docker.sock"
+export OP_BIOMETRIC_UNLOCK_ENABLED=1
 
-# Apply base16-dracula
-tinty apply base16-materia
+# Apply base16-catppuccin-mocha
+tinty apply base16-catppuccin-mocha
 
 # Brew and vendors autocomplete
 eval "$(brew shellenv)"
+typeset -U path PATH
+export PATH="$HOME/.local/bin:$HOME/bin:$GOPATH/bin:$PNPM_HOME/bin:$HOME/.krew/bin:$HOME/.lmstudio/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
 autoload -Uz compinit
 compinit
 
@@ -39,8 +46,3 @@ compinit
 touch ~/.zshrc.local
 source $HOME/.zshrc.local
 source $HOME/.bash_aliases
-
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/brunoluiz/.lmstudio/bin"
-# End of LM Studio CLI section
-

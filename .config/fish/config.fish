@@ -5,6 +5,21 @@ set -g fish_greeting
 if status is-interactive
 end
 
+# Put Homebrew and mise on PATH before initializing tools installed through
+# either one. fish config is loaded before `mise activate` can add its shims.
+set -gx PATH \
+    /opt/homebrew/bin \
+    /opt/homebrew/sbin \
+    $HOME/.local/share/mise/shims \
+    $HOME/.local/bin \
+    $HOME/bin \
+    $HOME/go/bin \
+    $HOME/Library/pnpm/bin \
+    $HOME/.krew/bin \
+    $HOME/.lmstudio/bin \
+    "/Applications/Visual Studio Code.app/Contents/Resources/app/bin" \
+    $PATH
+
 # Load mise environment (binary version management)
 mise activate fish | source
 
@@ -19,14 +34,3 @@ zoxide init fish | source
 
 # Load bash colours
 tinty apply base16-catppuccin-mocha
-
-# Added by LM Studio CLI (lms)
-set -gx PATH $PATH /Users/brunoluiz/.lmstudio/bin
-# End of LM Studio CLI section
-
-# pnpm
-set -gx PNPM_HOME /Users/brunoluiz/Library/pnpm
-if not string match -q -- "$PNPM_HOME/bin" $PATH
-    set -gx PATH "$PNPM_HOME/bin" $PATH
-end
-# pnpm end
