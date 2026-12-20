@@ -1,7 +1,5 @@
-alias cd=z # does not work?
-alias ls=lsd
-alias ps=procs
-alias q='q -d ,'
+alias cd=z
 alias tf=tofu
 alias vi=nvim
 alias vim=nvim
+alias ls='ls --color=auto'
