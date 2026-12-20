@@ -5,26 +5,29 @@ $env.config.rm.always_trash = true
 $env.config.buffer_editor = 'nvim'
 
 # env variables
+$env.DEFAULT_USER = (^whoami | str trim)
 $env.GOPATH = ($env.HOME | path join 'go')
 $env.PNPM_HOME = ($env.HOME | path join 'Library' 'pnpm')
 $env.EDITOR = 'nvim'
 $env.PAGER = 'bat --style=-numbers'
+$env.TERM = 'xterm-256color' # this seems to break k9s colours
 $env.HOMEBREW_NO_AUTO_UPDATE = '1'
-$env.PATH = ($env.PATH | prepend [
-    '/usr/local/bin'
-    '/opt/homebrew/bin',
-    '/Applications/Visual Studio Code.app/Contents/Resources/app/bin'
-    '/Applications/Ghostty.app/Contents/MacOS/ghostty'
-    ($env.GOPATH | path join 'bin')
-    ($env.HOME | path join '.local' 'bin')
-    ($env.HOME | path join 'bin')
-    ($env.HOME | path join '.krew' 'bin')
-    ($env.HOME | path join '.lmstudio' 'bin')
-    ($env.PNPM_HOME | path join 'bin')
-])
 $env.DOCKER_HOST = $"unix://($env.HOME)/.colima/default/docker.sock"
 $env.TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE = "/var/run/docker.sock"
 $env.OP_BIOMETRIC_UNLOCK_ENABLED = 1
+
+# PATH (kept in sync with .zshrc and fish conf.d/globals.fish)
+$env.PATH = ([
+    ($env.HOME | path join '.local' 'bin')
+    ($env.HOME | path join 'bin')
+    ($env.GOPATH | path join 'bin')
+    ($env.PNPM_HOME | path join 'bin')
+    ($env.HOME | path join '.krew' 'bin')
+    ($env.HOME | path join '.lmstudio' 'bin')
+    '/opt/homebrew/bin'
+    '/opt/homebrew/sbin'
+    '/Applications/Visual Studio Code.app/Contents/Resources/app/bin'
+] ++ $env.PATH | uniq)
 
 # terminal colours
 tinty apply base16-catppuccin-mocha
@@ -43,7 +46,6 @@ $env.config.abbreviations = {
     cat: 'bat --style=-numbers'
     mv: 'mv -i'
     p: '^procs -f'
-    rm: 'rm -i'
     t: 'tail -f'
     ps: 'procs'
     q: "q -d ','"
