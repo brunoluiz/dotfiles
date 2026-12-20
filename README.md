@@ -27,18 +27,3 @@ Move or back up conflicting files in `$HOME` before applying; mise will not repl
 declared in mise with `mise install`.
 
 After applying, some applications need their own setup:
-
-- `tmux`: use prefix + I to install plugins
-- `vim`: use :PlugInstall to install plugins
-
-## Profiles
-
-Because these files are symbolic linked, you can change between profiles by checking out to a different branch.
-An example would be a branch called `work` or a branch that contains specific `vim`/`zsh` configurations for a
-certain project.
-
-To make the profile changes easier, run `dotfiles <branch>`.
-
-## References
-
-- <https://github.com/ibraheemdev/modern-unix>
