@@ -5,7 +5,6 @@ $env.config.rm.always_trash = true
 $env.config.buffer_editor = 'nvim'
 
 # env variables
-$env.DEFAULT_USER = (^whoami | str trim)
 $env.GOPATH = ($env.HOME | path join 'go')
 $env.PNPM_HOME = ($env.HOME | path join 'Library' 'pnpm')
 $env.EDITOR = 'nvim'
