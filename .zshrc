@@ -46,3 +46,30 @@ compinit
 touch ~/.zshrc.local
 source $HOME/.zshrc.local
 source $HOME/.bash_aliases
+
+# Expand a command alias when Space is pressed, like a shell abbreviation.
+_expand_command_abbreviation() {
+  local segment=$LBUFFER
+  local command_name
+  local expansion
+
+  # Only expand the first word of a command, including after a command
+  # separator or pipe. Do not expand arguments.
+  segment=${segment##*[;&|()]}
+  while [[ $segment == [[:space:]]* ]]; do
+    segment=${segment#?}
+  done
+
+  if [[ -n $segment && $segment != *[[:space:]]* ]]; then
+    command_name=$segment
+    expansion=${aliases[$command_name]-}
+    if [[ -n $expansion ]]; then
+      LBUFFER=${LBUFFER%$command_name}$expansion
+    fi
+  fi
+
+  zle self-insert
+}
+zle -N _expand_command_abbreviation
+bindkey -M viins ' ' _expand_command_abbreviation
+bindkey -M emacs ' ' _expand_command_abbreviation
