@@ -6,18 +6,27 @@
   Bruno's secret terminal sauces 💾
 </p>
 
-Setting up new laptops or even sharing configurations with colleagues can be a bit of a pain. This repository
-contains most of the files and scripts that I use for my workstation. Before diving into it, you might need to
-understand the following:
-
-1. [What is `stow` and how to use it](https://alex.pearwin.com/2016/02/managing-dotfiles-with-stow/)
-2. [What is a `Brewfile` and how to use it](https://thoughtbot.com/blog/brewfile-a-gemfile-but-for-homebrew)
+This repository contains my workstation configuration. It uses [mise dotfiles](https://mise.jdx.dev/dotfiles.html)
+to link files into `$HOME`, and Homebrew to install macOS tools.
 
 ## Install
 
-Run `make install` to install basically tooling required. Once that is done, do `make stow`.
+Install [mise](https://mise.jdx.dev/installing-mise.html) and Git first. Clone the repo, trust its mise config, review
+the dotfile changes, then apply them and install the Homebrew packages:
 
-Once `stow` finishes, some applications might need their own installation routines:
+```sh
+git clone https://github.com/brunoluiz/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+mise trust
+mise dot apply --dry-run
+mise dot apply
+brew bundle --file Brewfile
+```
+
+Move or back up conflicting files in `$HOME` before applying; mise will not replace them. Then install the tools
+declared in mise with `mise install`.
+
+After applying, some applications need their own setup:
 
 - `tmux`: use prefix + I to install plugins
 - `vim`: use :PlugInstall to install plugins
