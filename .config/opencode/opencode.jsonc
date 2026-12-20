@@ -1,29 +1,17 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-6.1-sol",
+  "model": "openai/gpt-6.1-terra",
   "update": "disable",
   "snapshots": true,
   "lsp": true,
   "share": "manual",
-  "permissions": [
-    {
-      "action": "external_directory",
-      "resource": "~/go/**",
-      "effect": "allow"
-    },
-    {
-      "action": "external_directory",
-      "resource": "/tmp",
-      "effect": "allow"
-    }
-  ],
   "agents": {
-    "general": {
-      "model": "openai/gpt-6.1-terra"
-    },
-    "explore": {
-      "model": "openai/gpt-6.1-terra"
-    },
+    // "general": {
+    //   "model": "openai/gpt-6.1-terra"
+    // },
+    // "explore": {
+    //   "model": "openai/gpt-6.1-terra"
+    // },
     "title": {
       "model": "openai/gpt-6-luna"
     }
@@ -33,7 +21,7 @@
       "context7": {
         "type": "remote",
         "url": "https://mcp.context7.com/mcp",
-        "disabled": false
+        "disabled": true
       },
       "cloudflare": {
         "type": "remote",
