@@ -10,7 +10,6 @@ brew "lima-additional-guestagents"
 brew "gettext" # GNU internationalization (i18n) and localization (l10n) library
 brew "gawk" # GNU awk utility
 brew "tig"
-brew "httpie" # Better curl
 brew "postgresql" # Normal Postgres CLI
 brew "pgcli" # Better Postgres CLI
 
