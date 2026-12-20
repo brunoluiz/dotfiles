@@ -72,4 +72,3 @@ _expand_command_abbreviation() {
 }
 zle -N _expand_command_abbreviation
 bindkey -M viins ' ' _expand_command_abbreviation
-bindkey -M emacs ' ' _expand_command_abbreviation
