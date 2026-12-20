@@ -24,6 +24,7 @@ $env.PATH = ($env.PATH | prepend [
 ])
 $env.DOCKER_HOST = $"unix://($env.HOME)/.colima/default/docker.sock"
 $env.TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE = "/var/run/docker.sock"
+$env.OP_BIOMETRIC_UNLOCK_ENABLED = 1
 
 # terminal colours
 tinty apply base16-catppuccin-mocha

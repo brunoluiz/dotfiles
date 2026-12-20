@@ -11,6 +11,7 @@ set -x fisher_path $HOME/.config/fisher
 set -x HOMEBREW_NO_AUTO_UPDATE 1
 set -x TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE '/var/run/docker.sock'
 set -x DOCKER_HOST "unix://$HOME/.colima/docker.sock"
+set -x OP_BIOMETRIC_UNLOCK_ENABLED 1
 
 fish_add_path $GOPATH/bin
 fish_add_path /Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin

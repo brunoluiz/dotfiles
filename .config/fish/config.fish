@@ -18,7 +18,7 @@ starship init fish | source
 zoxide init fish | source
 
 # Load bash colours
-tinty apply base16-materia
+tinty apply base16-catppuccin-mocha
 
 # Added by LM Studio CLI (lms)
 set -gx PATH $PATH /Users/brunoluiz/.lmstudio/bin

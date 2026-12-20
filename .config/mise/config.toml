@@ -39,7 +39,7 @@ ripgrep-all = "0.10.9"
 yq = "4.52.4"
 docker-cli = "29.0.2"
 pnpm = "11.1.2"
-opencode = "2"
+opencode = "2.5.1"
 lazygit = "0.62.2"
 krew = "0.5.0"
 "aqua:fish-shell/fish-shell" = "4.7.1"
@@ -58,6 +58,7 @@ codegraph = "1.6.4"
 postgres = "19.0"
 crossplane-cli = "2.5.0"
 sofka = "0.41.0"
+zellij = "0.46.1"
 
 [settings]
 experimental = true

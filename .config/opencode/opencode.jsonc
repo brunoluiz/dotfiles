@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-6.1-terra",
+  "model": "openai/gpt-6.1-sol",
   "update": "disable",
   "snapshots": true,
   "lsp": true,
@@ -18,6 +18,12 @@
     }
   ],
   "agents": {
+    "general": {
+      "model": "openai/gpt-6.1-terra"
+    },
+    "explore": {
+      "model": "openai/gpt-6.1-terra"
+    },
     "title": {
       "model": "openai/gpt-6-luna"
     }
