@@ -1,6 +1,8 @@
 {
+  "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
-    "name": "nord"
+    "name": "nord",
+    "mode": "system"
   },
   "diffs": {
     "wrap": "word",
@@ -8,10 +10,15 @@
     "single": false,
     "view": "unified"
   },
+  "tabs": {
+    "mode": "off"
+  },
   "session": {
     "sidebar": "hide",
+    "thinking": "show",
     "scrollbar": false,
-    "thinking": "hide"
+    "grouping": "auto",
+    "tps": true
   },
   "animations": true,
   "plugins": [
@@ -22,5 +29,11 @@
     "splash": "hide",
     "footer": "show",
     "work_spinner": "block-soft-sweep"
+  },
+  "prompt": {
+    "editor": true,
+    "paste": "full",
+    "image_preview": false,
+    "hints": true
   }
 }
