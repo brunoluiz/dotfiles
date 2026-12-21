@@ -42,6 +42,13 @@ gofumpt = "0.12.0"
 herdr = "0.9.5"
 postgres = "19.0"
 sofka = "0.44.1"
+1password-cli = "2.44.0"
+mole = "1.77.0"
+zoxide = "0.11.0"
+python = "3.15.3"
+"aqua:go-delve/delve" = "1.28.0"
+nono = "0.84.0"
+hugo = "0.172.4"
 
 [settings]
 experimental = true
