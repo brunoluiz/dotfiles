@@ -72,11 +72,7 @@ three_finger_drag = false
 
 [dotfiles]
 "~/.agents" = {}
-"~/.bash_profile" = {}
 "~/.bash_aliases" = {}
-"~/.bash_aliases.common" = {}
-"~/.bash_aliases.kubectl" = {}
-"~/.bash_aliases.overrides" = {}
 "~/.bashrc" = {}
 "~/.config/fish" = {}
 "~/.config/ghostty" = {}
@@ -97,4 +93,3 @@ three_finger_drag = false
 "~/.zshrc" = {}
 "~/Library/Application Support/k9s/config.yaml" = {}
 "~/Library/Application Support/k9s/plugins.yaml" = {}
-"~/Library/Application Support/nushell" = {}
