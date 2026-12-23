@@ -2,13 +2,13 @@
 
 # Login shells also load this file, but scripts need only the environment.
 case $- in
-  *i*) ;;
-  *) return ;;
+*i*) ;;
+*) return ;;
 esac
 
-eval "$("$HOME/.local/bin/mise" activate bash)"
+# eval "$("$HOME/.local/bin/mise" activate bash)"
+# eval "$(fnox activate bash)"
 eval "$(starship init bash)"
-eval "$(fnox activate bash)"
 eval "$(zoxide init bash)"
 
 tinty apply base16-catppuccin-mocha

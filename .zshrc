@@ -1,9 +1,9 @@
 . "$HOME/.profile"
 
 # Start up integrations
-eval "$(~/.local/bin/mise activate zsh)" # Package manager
+# eval "$(~/.local/bin/mise activate zsh)" # Package manager
+# eval "$(fnox activate zsh)"              # Secrets management
 eval "$(starship init zsh)"              # PS1
-eval "$(fnox activate zsh)"              # Secrets management
 eval "$(zoxide init zsh)"                # Better cd
 
 # Apply base16-catppuccin-mocha

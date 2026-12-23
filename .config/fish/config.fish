@@ -16,10 +16,10 @@ set -g fish_greeting
 
 # Start up integrations
 if status is-interactive
-    mise activate fish | source # Package manager
-    fnox activate fish | source # Secrets management
+    # mise activate fish | source # Package manager
+    # fnox activate fish | source # Secrets management
     starship init fish | source # PS1
-    zoxide init fish   | source # Better cd
+    zoxide init fish | source # Better cd
 
     # Load bash colours
     tinty apply base16-catppuccin-mocha

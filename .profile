@@ -22,11 +22,12 @@ fi
 # Add missing entries in reverse priority order; repeated sourcing is safe.
 _dotfiles_prepend_path() {
   case ":${PATH-}:" in
-    *:"$1":*) ;;
-    *) PATH="$1${PATH:+:$PATH}" ;;
+  *:"$1":*) ;;
+  *) PATH="$1${PATH:+:$PATH}" ;;
   esac
 }
 
+_dotfiles_prepend_path "$HOME/.local/share/mise/shims"
 _dotfiles_prepend_path "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 _dotfiles_prepend_path /opt/homebrew/sbin
 _dotfiles_prepend_path /opt/homebrew/bin
