@@ -1,5 +1,0 @@
-alias cd=z
-alias tf=tofu
-alias vi=nvim
-alias vim=nvim
-alias ls='ls --color=auto'
