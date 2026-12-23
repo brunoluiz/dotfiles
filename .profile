@@ -19,15 +19,30 @@ if [ -z "${HOMEBREW_PREFIX-}" ]; then
   fi
 fi
 
-# Add missing entries in reverse priority order; repeated sourcing is safe.
+# Prepend entries in reverse priority order, moving inherited entries as needed.
+# Repeated sourcing preserves the same order without adding duplicates.
 _dotfiles_prepend_path() {
-  case ":${PATH-}:" in
-  *:"$1":*) ;;
-  *) PATH="$1${PATH:+:$PATH}" ;;
+  case "${PATH-}" in
+  "$1"|"$1":*) return ;;
   esac
+
+  _dotfiles_remaining=${PATH-}
+  PATH=$1
+  if [ -n "$_dotfiles_remaining" ]; then
+    while :; do
+      _dotfiles_entry=${_dotfiles_remaining%%:*}
+      if [ "$_dotfiles_entry" != "$1" ]; then
+        PATH="$PATH:$_dotfiles_entry"
+      fi
+      case "$_dotfiles_remaining" in
+      *:*) _dotfiles_remaining=${_dotfiles_remaining#*:} ;;
+      *) break ;;
+      esac
+    done
+  fi
+  unset _dotfiles_remaining _dotfiles_entry
 }
 
-_dotfiles_prepend_path "$HOME/.local/share/mise/shims"
 _dotfiles_prepend_path "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 _dotfiles_prepend_path /opt/homebrew/sbin
 _dotfiles_prepend_path /opt/homebrew/bin
@@ -37,5 +52,6 @@ _dotfiles_prepend_path "$PNPM_HOME/bin"
 _dotfiles_prepend_path "$GOPATH/bin"
 _dotfiles_prepend_path "$HOME/bin"
 _dotfiles_prepend_path "$HOME/.local/bin"
+_dotfiles_prepend_path "$HOME/.local/share/mise/shims"
 unset -f _dotfiles_prepend_path
 export PATH

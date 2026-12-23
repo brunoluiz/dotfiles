@@ -1,8 +1,8 @@
 # Make Homebrew and mise-managed tools available before interactive activation.
-fish_add_path --path \
+fish_add_path --path --move \
+    "$HOME/.local/share/mise/shims" \
     /opt/homebrew/bin \
     /opt/homebrew/sbin \
-    "$HOME/.local/share/mise/shims" \
     "$HOME/.local/bin" \
     "$HOME/bin" \
     "$HOME/go/bin" \
