@@ -26,4 +26,18 @@ brew bundle --file Brewfile
 Move or back up conflicting files in `$HOME` before applying; mise will not replace them. Then install the tools
 declared in mise with `mise install`.
 
+## Shell environment
+
+Keep shared Bash/Zsh exports and PATH entries in `~/.profile` using POSIX shell syntax.
+Both shells load it for login shells (including non-interactive login shells) and
+interactive non-login shells. Ordinary non-interactive scripts inherit their parent's
+environment; they do not load it themselves.
+
+Shell-specific integrations, aliases, and history settings stay in `~/.bashrc` and
+`~/.zshrc`. Bash login shells load `~/.bashrc` through `~/.bash_profile`, but skip
+interactive setup when running non-interactively.
+
+If `~/.zprofile` already exists, back it up before applying the managed version.
+The shared profile now handles Homebrew initialization.
+
 After applying, some applications need their own setup:

@@ -1,16 +1,11 @@
-export GOPATH="$HOME/go"
-export PNPM_HOME="$HOME/Library/pnpm"
-export PATH="$HOME/.local/bin:$HOME/bin:$GOPATH/bin:$PNPM_HOME/bin:$HOME/.krew/bin:$HOME/.lmstudio/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
-export EDITOR=nvim
-export PAGER='bat --style=-numbers'
-export TERM=xterm-256color
-export BASH_SILENCE_DEPRECATION_WARNING=1
-export HOMEBREW_NO_AUTO_UPDATE=1
-export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
-export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE="/var/run/docker.sock"
-export OP_BIOMETRIC_UNLOCK_ENABLED=1
+. "$HOME/.profile"
 
-eval "$(brew shellenv)"
+# Login shells also load this file, but scripts need only the environment.
+case $- in
+  *i*) ;;
+  *) return ;;
+esac
+
 eval "$("$HOME/.local/bin/mise" activate bash)"
 eval "$(starship init bash)"
 eval "$(fnox activate bash)"

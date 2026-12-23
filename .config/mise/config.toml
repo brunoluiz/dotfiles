@@ -72,6 +72,7 @@ three_finger_drag = false
 
 [dotfiles]
 "~/.agents" = {}
+"~/.bash_profile" = {}
 "~/.bash_aliases" = {}
 "~/.bash_aliases.common" = {}
 "~/.bash_aliases.kubectl" = {}
@@ -89,8 +90,10 @@ three_finger_drag = false
 "~/.editorconfig" = {}
 "~/.gitconfig" = {}
 "~/.npmrc" = {}
+"~/.profile" = {}
 "~/.sqliterc" = {}
 "~/.ssh/config" = {}
+"~/.zprofile" = {}
 "~/.zshrc" = {}
 "~/Library/Application Support/k9s/config.yaml" = {}
 "~/Library/Application Support/k9s/plugins.yaml" = {}

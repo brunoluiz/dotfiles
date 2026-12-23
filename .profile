@@ -1,0 +1,40 @@
+# Shared environment for Bash and Zsh. Keep this file POSIX-compatible.
+export GOPATH="$HOME/go"
+export PNPM_HOME="$HOME/Library/pnpm"
+export EDITOR=nvim
+export PAGER='bat --style=-numbers'
+export TERM=xterm-256color # this seems to break k9s colours
+export BASH_SILENCE_DEPRECATION_WARNING=1
+export HOMEBREW_NO_AUTO_UPDATE=1
+export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE="/var/run/docker.sock"
+export OP_BIOMETRIC_UNLOCK_ENABLED=1
+
+# Reuse an inherited Homebrew environment rather than reordering PATH again.
+if [ -z "${HOMEBREW_PREFIX-}" ]; then
+  if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  elif command -v brew >/dev/null 2>&1; then
+    eval "$(brew shellenv)"
+  fi
+fi
+
+# Add missing entries in reverse priority order; repeated sourcing is safe.
+_dotfiles_prepend_path() {
+  case ":${PATH-}:" in
+    *:"$1":*) ;;
+    *) PATH="$1${PATH:+:$PATH}" ;;
+  esac
+}
+
+_dotfiles_prepend_path "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+_dotfiles_prepend_path /opt/homebrew/sbin
+_dotfiles_prepend_path /opt/homebrew/bin
+_dotfiles_prepend_path "$HOME/.lmstudio/bin"
+_dotfiles_prepend_path "$HOME/.krew/bin"
+_dotfiles_prepend_path "$PNPM_HOME/bin"
+_dotfiles_prepend_path "$GOPATH/bin"
+_dotfiles_prepend_path "$HOME/bin"
+_dotfiles_prepend_path "$HOME/.local/bin"
+unset -f _dotfiles_prepend_path
+export PATH
