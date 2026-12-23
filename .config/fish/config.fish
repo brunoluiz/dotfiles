@@ -1,26 +1,26 @@
-# Put Homebrew and mise on PATH before initializing tools installed through
-# either one. fish config is loaded before `mise activate` can add its shims.
-set -gx PATH \
+# Make Homebrew and mise-managed tools available before interactive activation.
+fish_add_path --path \
     /opt/homebrew/bin \
     /opt/homebrew/sbin \
-    $HOME/.local/share/mise/shims \
-    $HOME/.local/bin \
-    $HOME/bin \
-    $HOME/go/bin \
-    $HOME/Library/pnpm/bin \
-    $HOME/.krew/bin \
-    $HOME/.lmstudio/bin \
-    "/Applications/Visual Studio Code.app/Contents/Resources/app/bin" \
-    $PATH
+    "$HOME/.local/share/mise/shims" \
+    "$HOME/.local/bin" \
+    "$HOME/bin" \
+    "$HOME/go/bin" \
+    "$HOME/Library/pnpm/bin" \
+    "$HOME/.krew/bin" \
+    "$HOME/.lmstudio/bin" \
+    "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 
 # Disable greeting
 set -g fish_greeting
 
 # Start up integrations
-mise activate fish | source # Package manager
-fnox activate fish | source # Secrets management
-starship init fish | source # PS1
-zoxide init fish   | source # Better cd
+if status is-interactive
+    mise activate fish | source # Package manager
+    fnox activate fish | source # Secrets management
+    starship init fish | source # PS1
+    zoxide init fish   | source # Better cd
 
-# Load bash colours
-tinty apply base16-catppuccin-mocha
+    # Load bash colours
+    tinty apply base16-catppuccin-mocha
+end

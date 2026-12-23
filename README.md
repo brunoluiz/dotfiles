@@ -33,6 +33,9 @@ Both shells load it for login shells (including non-interactive login shells) an
 interactive non-login shells. Ordinary non-interactive scripts inherit their parent's
 environment; they do not load it themselves.
 
+Fish keeps native exports in `~/.config/fish/conf.d/globals.fish` and PATH setup
+in `~/.config/fish/config.fish` to avoid a subprocess bridge at startup.
+
 Shell-specific integrations, aliases, and history settings stay in `~/.bashrc` and
 `~/.zshrc`. Bash login shells load `~/.bashrc` through `~/.bash_profile`, but skip
 interactive setup when running non-interactively.
