@@ -85,6 +85,7 @@ three_finger_drag = false
 "~/.config/starship.toml" = {}
 "~/.editorconfig" = {}
 "~/.gitconfig" = {}
+"~/.hushlogin" = {}
 "~/.npmrc" = {}
 "~/.profile" = {}
 "~/.sqliterc" = {}
