@@ -9,6 +9,7 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
 export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE="/var/run/docker.sock"
 export OP_BIOMETRIC_UNLOCK_ENABLED=1
+export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
 
 # Reuse an inherited Homebrew environment rather than reordering PATH again.
 if [ -z "${HOMEBREW_PREFIX-}" ]; then
@@ -23,7 +24,7 @@ fi
 # Repeated sourcing preserves the same order without adding duplicates.
 _dotfiles_prepend_path() {
   case "${PATH-}" in
-  "$1"|"$1":*) return ;;
+  "$1" | "$1":*) return ;;
   esac
 
   _dotfiles_remaining=${PATH-}
