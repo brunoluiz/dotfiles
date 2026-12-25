@@ -40,6 +40,7 @@ mole = "1.77.0"
 zoxide = "0.11.0"
 python = "3.15.3"
 nono = "0.84.0"
+"github:achristmascarl/rainfrog" = "0.4.7"
 
 [settings]
 experimental = true
@@ -76,6 +77,7 @@ three_finger_drag = false
 "~/.config/opencode" = {}
 "~/.config/pgcli/config" = {}
 "~/.config/rex" = {}
+"~/.config/sofka/config.toml" = {}
 "~/.config/starship.toml" = {}
 "~/.editorconfig" = {}
 "~/.gitconfig" = {}
