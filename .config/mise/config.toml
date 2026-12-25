@@ -40,6 +40,8 @@ mole = "1.77.0"
 zoxide = "0.11.0"
 python = "3.15.3"
 nono = "0.84.0"
+"conda:htop" = "3.5.3"
+"github:tinted-theming/tinty" = "0.35.0"
 "github:achristmascarl/rainfrog" = "0.4.7"
 
 [settings]
