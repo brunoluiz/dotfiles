@@ -21,9 +21,6 @@
     "tps": true
   },
   "animations": true,
-  "plugins": [
-    "./herdr-opencode"
-  ],
   "mini": {
     "mono": false,
     "splash": "hide",

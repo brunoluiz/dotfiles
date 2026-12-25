@@ -1,4 +1,4 @@
--- Herdr-style tmux bindings. Ctrl+A is the prefix.
+-- Tmux-style bindings. Ctrl+A is the prefix.
 rex.bind("ctrl+a>c", "client.tab.new")
 rex.bind("ctrl+a>n", "client.tab.next")
 rex.bind("ctrl+a>p", "client.tab.previous")
@@ -32,12 +32,11 @@ rex.bind("ctrl+a>shift+n", "session.new")
 rex.bind("ctrl+a>shift+d", "session.close")
 rex.bind("ctrl+a>shift+r", "client.config.reload")
 
--- Herdr's default vertical split is prefix+|. On US keyboards this is
--- Ctrl+A, then Shift+backslash. Herdr's horizontal split is prefix+-.
+-- Split vertically with Ctrl+A, then Shift+backslash; horizontally with Ctrl+A, then -.
 rex.bind("ctrl+a>shift+[Backslash]", "pane.split.right")
 rex.bind("ctrl+a>-", "pane.split.down")
 
--- Herdr resize mode: prefix+r, arrows resize; Escape exits the mode.
+-- Resize mode: prefix+r, arrows resize; Escape exits the mode.
 rex.bind("ctrl+a>r", "client.mode.enter", { name = "resize" })
 rex.bind("resize/left", "pane.resize", { direction = "left" })
 rex.bind("resize/right", "pane.resize", { direction = "right" })
