@@ -7,7 +7,6 @@ brew "tinty" # Shell colours
 brew "htop"
 brew "lima-additional-guestagents"
 brew "gettext" # GNU internationalization (i18n) and localization (l10n) library
-brew "pgcli" # Better Postgres CLI
 brew "neovim"
 brew "wireguard-tools"
 

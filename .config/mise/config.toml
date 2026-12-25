@@ -74,7 +74,6 @@ three_finger_drag = false
 "~/.config/git" = {}
 "~/.config/nvim" = {}
 "~/.config/opencode" = {}
-"~/.config/pgcli/config" = {}
 "~/.config/rex" = {}
 "~/.config/sofka/config.toml" = {}
 "~/.config/starship.toml" = {}
