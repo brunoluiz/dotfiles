@@ -1,0 +1,17 @@
+[[plugins]]
+name = "Crossplane Trace"
+key = "alt-x"
+palette = "xpdig"
+command = "sh"
+args = [
+  "-c",
+  'ns="$1"; case "$ns" in ""|-) ns=default ;; esac; resource="$3"; [ -z "$4" ] || resource="$resource.$4"; exec mise exec go@1.26.4 -- xpdig trace -n "$ns" --context "$2" "$resource/$5"',
+  "sofka",
+  "$NAMESPACE",
+  "$CONTEXT",
+  "$RESOURCE",
+  "$GROUP",
+  "$NAME",
+]
+mutating = false
+output = "terminal"
