@@ -17,7 +17,7 @@ refresh-kubeconfig() {
 }
 refresh-kubeconfig
 
-# eval "$("$HOME/.local/bin/mise" activate bash)"
+eval "$("$HOME/.local/bin/mise" activate bash)"
 # eval "$(fnox activate bash)"
 eval "$(starship init bash)"
 eval "$(zoxide init bash)"

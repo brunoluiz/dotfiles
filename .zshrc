@@ -12,7 +12,7 @@ refresh-kubeconfig() {
 refresh-kubeconfig
 
 # Start up integrations
-# eval "$(~/.local/bin/mise activate zsh)" # Package manager
+eval "$("$HOME/.local/bin/mise" activate zsh)" # Package manager
 # eval "$(fnox activate zsh)"              # Secrets management
 eval "$(starship init zsh)"              # PS1
 eval "$(zoxide init zsh)"                # Better cd
