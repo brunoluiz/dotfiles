@@ -1,5 +1,16 @@
 . "$HOME/.profile"
 
+refresh-kubeconfig() {
+  local file
+  KUBECONFIG="$HOME/.kube/config"
+  for file in "$HOME/.kube/configs/"*(N.); do
+    [[ -f "$file" ]] || continue
+    KUBECONFIG="$KUBECONFIG:$file"
+  done
+  export KUBECONFIG
+}
+refresh-kubeconfig
+
 # Start up integrations
 # eval "$(~/.local/bin/mise activate zsh)" # Package manager
 # eval "$(fnox activate zsh)"              # Secrets management

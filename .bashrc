@@ -6,6 +6,17 @@ case $- in
 *) return ;;
 esac
 
+refresh-kubeconfig() {
+  local file
+  KUBECONFIG="$HOME/.kube/config"
+  for file in "$HOME/.kube/configs/"*; do
+    [[ -f "$file" ]] || continue
+    KUBECONFIG="$KUBECONFIG:$file"
+  done
+  export KUBECONFIG
+}
+refresh-kubeconfig
+
 # eval "$("$HOME/.local/bin/mise" activate bash)"
 # eval "$(fnox activate bash)"
 eval "$(starship init bash)"
